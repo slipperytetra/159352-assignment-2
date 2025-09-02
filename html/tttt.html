@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+    <head>
+        <link rel="icon" type="image/x-icon" href="puppy.ico" >
+        <link rel="stylesheet" type="text/css" href="formatting.css" >
+        <script src="enrichment.html" type="text/javascript"> </script>
+    </head>
+    <body>
+        <h1>Puppies</h1>
+
+    <div id="pic1"><img src="example1.jpg" width="50"></div>
+    <div id="pic2"><img src="example2.jpg" width="55"></div>
+    <div id="pic3"><img src="example3.jpg" width="55"></div>
+
+    <p><a href="info.html">More information on how this site works</a></p>
+    <p><a href="popular.html">Most popular breeds</a></p>
+
+    <h2>Select up to 4 breeds as below</h2>
+        <form method="post" onsubmit=fetchit()>
+            <input type="checkbox" name="pick" value="DAC">Dachshund<br>
+            <input type="checkbox" name="pick" value="LAB">Labrador<br>
+            <input type="checkbox" name="pick" value="BEA">Beagle<br>
+            <input type="checkbox" name="pick" value="HUS">Husky<br>
+        </form>
+    </body>
+</html>
+
+POST /stations HTTP/1.1
+Host: www.meteo.org
+Content-Type: application/json
+
+{
+"stationID": 98765,
+  	"stationName": "Coromandel",
+  	"latitude": -36.7601,
+ 	"longitude": 175.4973
+}
+
+HTTP/1.1 200 OK
+Content-Type: text/html
+Set-Cookie: name1=nifty_bartik; Expires=Mon, 15 Sep 2025 21:00:00 GMT
+
+name = requests.POST['selection']
+listing = os.listdir(name)
+return JsonResponse({'status':'ok', 'listing':listing})
+
+CREATE TABLE Student (
+    studId CHAR(6) NOT NULL,
+    name VARCHAR(50) NOT NULL,
+    email VARCHAR(50),
+    PRIMARY KEY (studId)
+);
+
+class Student(models.Model):
+  studId = models.CharField(max_length = 6, primary_key = true)
+  name = models.CharField(max_length = 50)
+  email = models.CharField(max_length = 50)
+
+
+curl www.zipchip.org
+    -X POST
+    -H 'Content-Type: application/json'
+    -d '{"name": "Joe Bloggs", "message": "Just give me the code!"}'
+
+class MyHandler(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        with open(self.path.lstrip('/'), 'rb') as fin:
+            content = fin.read()
+        self.send_response(200)
+        self.send_header('Content-Type', 'image/jpeg')
+        self.end_headers()
+        self.wfile.write(content)
+
+
+var http = require('http');
+
+//create a server object:
+http.createServer(function (req, res) {
+  if (req.method === 'GET') {
+  res.write('Hello World!'); //write a response to the client
+  res.end(); //end the response
+}).listen(8080);
+
+
+http.createServer(function (req, res) {
+    if (req.method === 'GET') {
+        const file_path = path.join(__dirname, req.url);
+
+        fs.readFile(file_path, (error, data) => {
+            if (error) {
+                res.writeHead(404, { 'Content-Type': 'text/plain' });
+                res.end('File not found');
+            } else {
+                res.writeHead(200, { 'Content-Type': 'image/jpeg' });
+                res.end(data);
+            }
+        });
+    }
+}).listen(8080);

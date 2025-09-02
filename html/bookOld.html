@@ -1,0 +1,128 @@
+<!-- HTML block for classical form input for 159.352 Assignment 1
+
+     This is not intended to be a standalone HTML page, rather it is a
+     block of HTML text that encodeds a classical form that can be inserted
+     in a suitable place within an existing DOM tree.
+
+     You are free to make cosmetic changes to this.
+  -->
+<link rel="stylesheet" href="book_style.css">
+<form name="bookform" id ="bookform" action="http://localhost:8080" method="POST">
+	<div class="banner-container">
+	  <img src="../resources/banner.png" class="banner-image">
+
+	  <div class="banner-text">
+			<h2>Travel Planner</h2>
+			<p>We have an array of different travel packages to choose from</p>
+		  	<p>Please choose a package below</p>
+	  </div>
+	</div>
+
+	<div class="booking-options">
+		<div class="return-option">
+			<p>Adults</p>
+			<div class="adults-option">
+				<button type="button" id="adultsAmountDecrease" onclick="decrease()">-</button>
+    			<div class="cost" id="adultsAmount">1</div>
+				<button type="button" id="adultsAmountIncrease" onclick="increase()">+</button>
+			</div>
+		</div>
+
+		<div class="return-option">
+			<label>
+				<input type="checkbox" id="returnCheckbox">
+				Return Trip
+			</label>
+		</div>
+	</div>
+
+	<div class="package" onclick="selectPackage('package_0')">
+		<div class="destination">To Melbourne [YMML]</div>
+		<div class="from">From Dairy Flat Airport</div>
+		<div class="via">via SyberJet SJ30i</div>
+    	<div class="cost" id="costDisplay_0"></div>
+	</div>
+
+	<div class="package" onclick="selectPackage('package_1')">
+		<div class="destination">To Rotorua [NZRO]</div>
+		<div class="from">From Dairy Flat Airport</div>
+		<div class="via">via Cirrus SF50</div>
+    	<div class="cost" id="costDisplay_1"></div>
+	</div>
+
+	<div class="package" onclick="selectPackage('package_2')">
+		<div class="destination">To Claris Airport [NZGB]</div>
+		<div class="from">From Dairy Flat Airport</div>
+		<div class="via">via Cirrus SF50</div>
+    	<div class="cost" id="costDisplay_2"></div>
+	</div>
+
+	<div class="package" onclick="selectPackage('package_3')">
+		<div class="destination">To Tuuta Airport [NZCI]</div>
+		<div class="from">From Dairy Flat Airport</div>
+		<div class="via">via HondaJet Elite</div>
+    	<div class="cost" id="costDisplay_3"></div>
+	</div>
+
+	<div class="package" onclick="selectPackage('package_4')">
+		<div class="destination">To Lake Tekapo [NZTL]</div>
+		<div class="from">From Dairy Flat Airport</div>
+		<div class="via">via HondaJet Elite</div>
+    	<div class="cost" id="costDisplay_4"></div>
+	</div>
+	<input type="submit" value="Submit" onclick="onsubmitclick()">
+	<script>
+		let returnTrip = false;
+		let adults = 1;
+		const cost_0 = 200;
+		const cost_1 = 75;
+		const cost_2 = 125;
+		const cost_3 = 80;
+		const cost_4 = 50;
+
+		updateCosts();
+
+		document.getElementById("returnCheckbox").addEventListener("change", function () {
+			returnTrip = this.checked;
+			updateCosts();
+		});
+
+		function increase() {
+			if (adults >= 4) {
+				return;
+			}
+
+			adults++;
+			document.getElementById('adultsAmount').textContent = adults;
+			updateCosts();
+		}
+
+		function decrease() {
+			if (adults <= 1) {
+				return;
+			}
+
+			adults--;
+			document.getElementById('adultsAmount').textContent = adults;
+			updateCosts();
+		}
+
+		function updateCosts() {
+			let multiplier = 1;
+			if (returnTrip) {
+				multiplier = 1.5;
+			}
+			document.getElementById('costDisplay_0').textContent = `$${(cost_0 * multiplier) * adults}`;
+			document.getElementById('costDisplay_1').textContent = `$${(cost_1 * multiplier) * adults}`;
+			document.getElementById('costDisplay_2').textContent = `$${(cost_2 * multiplier) * adults}`;
+			document.getElementById('costDisplay_3').textContent = `$${(cost_3 * multiplier) * adults}`;
+			document.getElementById('costDisplay_4').textContent = `$${(cost_4 * multiplier) * adults}`;
+		}
+
+		function onsubmitclick() {
+			const form = document.forms["psychoform"];
+    		const name = form.name.value;
+			localStorage.setItem("userData", JSON.stringify(name));
+		}
+	</script>
+</form>

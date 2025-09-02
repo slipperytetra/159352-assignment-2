@@ -1,0 +1,80 @@
+body {
+  font-family: "Trebuchet MS", sans-serif;
+  padding: 20px;
+}
+
+.wrapper {
+  margin: 0 auto;
+  padding-left: 20%;
+  padding-right: 20%;
+}
+
+.wrapper-highlights {
+  display: flex;
+  justify-content: space-between;
+  gap: 250px;
+  margin-top: 100px;
+}
+
+.wrapper-highlight {
+  flex: 1;
+  text-align: left;
+}
+
+.wrapper-highlight img {
+  width: 64px;
+  height: 64px;
+  margin-right: 200px;
+  margin-bottom: 10px;
+}
+
+.wrapper-highlight h3 {
+  margin: 10px 0 5px;
+  font-size: 1.5em;
+}
+
+.wrapper-highlight p {
+  font-size: 1.2em;
+  color: #444;
+}
+
+.image-pair {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 120px;
+  max-width: 100%;
+}
+
+.image-pair img {
+  width: 100%;
+  max-width: 500px;
+  margin-left: 100px;
+  margin-right: 100px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.banner-container {
+  position: relative;
+  width: 100%;
+}
+
+.banner-image {
+  width: 100%;
+  display: block;
+}
+
+.banner-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.4);
+  padding: 20px;
+  border-radius: 10px;
+  font-size: 1.5em;
+}

@@ -1,0 +1,149 @@
+<link rel="stylesheet" href="book_style.css">
+
+<head>
+  <title>Dairy Flat Airport | Book</title>
+</head>
+
+<form name="bookform" id ="bookform" action="http://localhost:8000" method="POST">
+	<div class="banner-container">
+	  <img src="../resources/banner.png" class="banner-image">
+
+	  <div class="banner-text">
+			<h2>Travel Planner</h2>
+			<p>We have an array of different travel packages to choose from</p>
+		  	<p>Please choose a package below</p>
+	  </div>
+	</div>
+
+  <div class="form-row">
+    <label for="from">From:</label>
+    <select name="from" id="from" required>
+        <option value="">None</option>
+        <!-- BOOK_FROM_ITEMS -->
+    </select>
+
+    <label for="to">To:</label>
+    <select name="to" id="to" disabled required>
+        <option value="">None</option>
+        <!-- BOOK_TO_ITEMS -->
+    </select>
+
+    <label for="date">Date:</label>
+    <input type="date" name="date" id="date" required>
+
+    <label for="tickets">Tickets:</label>
+    <input type="number" name="tickets" id="tickets" min="1" max="6" value="1">
+
+    <button type="submit">Search</button>
+  </div>
+</form>
+
+<div id="results">
+  <h3>Available Flights</h3>
+    <ul id="results-list">
+      <!-- Dynamic content goes here -->
+    </ul>
+</div>
+
+<script>
+    //SOURCE: https://stackoverflow.com/questions/24998624/day-name-from-date-in-js
+    function getDayName(dateStr, locale = 'en-NZ') {
+        const date = new Date(dateStr + 'T00:00:00');
+
+        const weekday = date.toLocaleDateString(locale, { weekday: 'long' });
+        const day = date.getDate();
+        const month = date.toLocaleDateString(locale, { month: 'long' });
+
+        return {
+            weekday,
+            day,
+            month
+        };
+    } //END OF SOURCE
+
+    document.getElementById("from").addEventListener("change", async function (e) {
+      const fromSelect = this;
+      const toSelect = document.getElementById("to");
+
+      if (fromSelect.value === "") {
+        toSelect.disabled = true;
+        toSelect.innerHTML = '<option value="">None</option>';
+        return;
+      }
+
+      toSelect.disabled = false;
+
+      const formData = new URLSearchParams();
+      formData.append("from", fromSelect.value);
+
+      try {
+        const response = await fetch("/available_dest", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+          },
+          body: formData
+        });
+
+        const destinations = await response.json();
+
+        toSelect.innerHTML = '<option value="">None</option>';
+
+        destinations.forEach(name => {
+          const option = document.createElement("option");
+          option.textContent = name.name;
+          option.value = name.id;
+          toSelect.appendChild(option);
+        });
+
+      } catch (err) {
+        console.error("Error fetching destinations:", err);
+      }
+    });
+
+    document.getElementById("bookform").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+      const data = new URLSearchParams();
+      for (const pair of formData) {
+        data.append(pair[0], pair[1]);
+      }
+
+      const response = await fetch("/search", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: data
+      });
+
+      try {
+        const flights = await response.json();
+        const resultsList = document.getElementById("results-list");
+
+        resultsList.innerHTML = "";
+
+        if (flights.length === 0) {
+          resultsList.innerHTML = "<li>No flights available.</li>";
+          return;
+        }
+
+        flights.forEach(flight => {
+          const li = document.createElement("li");
+          const date = getDayName(flight.date);
+          li.className = "flight-banner";
+
+          li.innerHTML = `
+            Depart <strong>Dairy Flat Airport</strong> on <strong>${date.weekday} ${date.day} ${date.month}</strong> at <strong>${flight.time}</strong><br>
+            <p>via ${flight.plane_name} (${flight.plane_model})</p>
+            <button class="book-btn" data-date="${flight.date}" data-time="${flight.time}">Book</button>
+          `;
+
+          resultsList.appendChild(li);
+        });
+      } catch (err) {
+        console.error("Failed", err);
+      }
+    });
+</script>
